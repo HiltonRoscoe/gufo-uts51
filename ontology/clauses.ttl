@@ -1,0 +1,139 @@
+@prefix uts51: <https://hiltonroscoe.com/ns/gufo/uts51#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uts51#clauses> a owl:Ontology ;
+    dc:title "gUFO-Unicode Emoji clause manifest"@en ;
+    rdfs:comment "Leaf-clause enumeration for UTS #51 revision 31. Numbers and headings only. Not part of the reasoned ontology. The map of non-leaves is docs/clause-map.md."@en .
+
+uts51:Clause-1-4-1-emoji-characters a cov:Clause ;
+    cov:clauseNumber "1-4-1-emoji-characters" ;
+    cov:clauseTitle "1.4.1 Emoji Characters" ;
+    cov:isLeaf true ; cov:isNormative true ; cov:owningPhase "P2" .
+
+uts51:Clause-1-4-2-emoji-presentation a cov:Clause ;
+    cov:clauseNumber "1-4-2-emoji-presentation" ;
+    cov:clauseTitle "1.4.2 Emoji Presentation" ;
+    cov:isLeaf true ; cov:isNormative true ; cov:owningPhase "P2" .
+
+uts51:Clause-1-4-3-emoji-and-text-presentation-sequences a cov:Clause ;
+    cov:clauseNumber "1-4-3-emoji-and-text-presentation-sequences" ;
+    cov:clauseTitle "1.4.3 Emoji and Text Presentation Sequences" ;
+    cov:isLeaf true ; cov:isNormative true ; cov:owningPhase "P2" .
+
+uts51:Clause-1-4-4-emoji-modifiers a cov:Clause ;
+    cov:clauseNumber "1-4-4-emoji-modifiers" ;
+    cov:clauseTitle "1.4.4 Emoji Modifiers" ;
+    cov:isLeaf true ; cov:isNormative true ; cov:owningPhase "P2" .
+
+uts51:Clause-1-4-5-emoji-sequences a cov:Clause ;
+    cov:clauseNumber "1-4-5-emoji-sequences" ;
+    cov:clauseTitle "1.4.5 Emoji Sequences" ;
+    cov:isLeaf true ; cov:isNormative true ; cov:owningPhase "P2" .
+
+uts51:Clause-1-4-6-emoji-sets a cov:Clause ;
+    cov:clauseNumber "1-4-6-emoji-sets" ;
+    cov:clauseTitle "1.4.6 Emoji Sets" ;
+    cov:isLeaf true ; cov:isNormative true ; cov:owningPhase "P2" .
+
+uts51:Clause-1-4-7-notation a cov:Clause ;
+    cov:clauseNumber "1-4-7-notation" ;
+    cov:clauseTitle "1.4.7 Notation" ;
+    cov:isLeaf true ; cov:isNormative true ; cov:owningPhase "P2" .
+
+uts51:Clause-1-4-8-property-stability a cov:Clause ;
+    cov:clauseNumber "1-4-8-property-stability" ;
+    cov:clauseTitle "1.4.8 Property Stability" ;
+    cov:isLeaf true ; cov:isNormative true ; cov:owningPhase "P2" .
+
+uts51:Clause-1-4-9-ebnf-and-regex a cov:Clause ;
+    cov:clauseNumber "1-4-9-ebnf-and-regex" ;
+    cov:clauseTitle "1.4.9 EBNF and Regex" ;
+    cov:isLeaf true ; cov:isNormative true ; cov:owningPhase "P2" .
+
+uts51:Clause-1-5-conformance a cov:Clause ;
+    cov:clauseNumber "1-5-conformance" ;
+    cov:clauseTitle "1.5 Conformance" ;
+    cov:isLeaf true ; cov:isNormative true ; cov:owningPhase "P2" .
+
+uts51:Clause-1-5-1-collation-conformance a cov:Clause ;
+    cov:clauseNumber "1-5-1-collation-conformance" ;
+    cov:clauseTitle "1.5.1 Collation" ;
+    cov:isLeaf true ; cov:isNormative true ; cov:owningPhase "P2" .
+
+uts51:Clause-1-5-2-versioning a cov:Clause ;
+    cov:clauseNumber "1-5-2-versioning" ;
+    cov:clauseTitle "1.5.2 Versioning" ;
+    cov:isLeaf true ; cov:isNormative true ; cov:owningPhase "P2" .
+
+uts51:Clause-2-design-guidelines a cov:Clause ;
+    cov:clauseNumber "2-design-guidelines" ;
+    cov:clauseTitle "2 Design Guidelines" ;
+    cov:isLeaf true ; cov:isNormative false ; cov:owningPhase "P2" .
+
+uts51:Clause-2-11-order-of-emoji-zwj-sequences a cov:Clause ;
+    cov:clauseNumber "2-11-order-of-emoji-zwj-sequences" ;
+    cov:clauseTitle "2.11 Order of Emoji ZWJ Sequences" ;
+    cov:isLeaf true ; cov:isNormative false ; cov:owningPhase "P2" .
+
+uts51:Clause-3-which-characters-are-emoji a cov:Clause ;
+    cov:clauseNumber "3-which-characters-are-emoji" ;
+    cov:clauseTitle "3 Which Characters are Emoji" ;
+    cov:isLeaf true ; cov:isNormative true ; cov:owningPhase "P2" .
+
+uts51:Clause-4-presentation-style a cov:Clause ;
+    cov:clauseNumber "4-presentation-style" ;
+    cov:clauseTitle "4 Presentation Style" ;
+    cov:isLeaf true ; cov:isNormative false ; cov:owningPhase "P2" .
+
+uts51:Clause-4-2-emoji-locale-extension a cov:Clause ;
+    cov:clauseNumber "4-2-emoji-locale-extension" ;
+    cov:clauseTitle "4.2 Emoji Locale Extension" ;
+    cov:isLeaf true ; cov:isNormative false ; cov:owningPhase "P2" .
+
+uts51:Clause-4-3-emoji-script-codes a cov:Clause ;
+    cov:clauseNumber "4-3-emoji-script-codes" ;
+    cov:clauseTitle "4.3 Emoji Script Codes" ;
+    cov:isLeaf true ; cov:isNormative false ; cov:owningPhase "P2" .
+
+uts51:Clause-5-ordering-and-grouping a cov:Clause ;
+    cov:clauseNumber "5-ordering-and-grouping" ;
+    cov:clauseTitle "5 Ordering and Grouping" ;
+    cov:isLeaf true ; cov:isNormative false ; cov:owningPhase "P2" .
+
+uts51:Clause-6-input a cov:Clause ;
+    cov:clauseNumber "6-input" ;
+    cov:clauseTitle "6 Input" ;
+    cov:isLeaf true ; cov:isNormative false ; cov:owningPhase "P2" .
+
+uts51:Clause-7-searching a cov:Clause ;
+    cov:clauseNumber "7-searching" ;
+    cov:clauseTitle "7 Searching" ;
+    cov:isLeaf true ; cov:isNormative false ; cov:owningPhase "P2" .
+
+uts51:Clause-8-longer-term-solutions a cov:Clause ;
+    cov:clauseNumber "8-longer-term-solutions" ;
+    cov:clauseTitle "8 Longer Term Solutions" ;
+    cov:isLeaf true ; cov:isNormative false ; cov:owningPhase "P2" .
+
+uts51:Clause-annex-a-emoji-properties-and-data-files a cov:Clause ;
+    cov:clauseNumber "annex-a-emoji-properties-and-data-files" ;
+    cov:clauseTitle "Annex A: Emoji Properties and Data Files" ;
+    cov:isLeaf true ; cov:isNormative true ; cov:owningPhase "P2" .
+
+uts51:Clause-a-1-data-files a cov:Clause ;
+    cov:clauseNumber "a-1-data-files" ;
+    cov:clauseTitle "A.1 Data Files" ;
+    cov:isLeaf true ; cov:isNormative true ; cov:owningPhase "P2" .
+
+uts51:Clause-annex-b-valid-emoji-flag-sequences a cov:Clause ;
+    cov:clauseNumber "annex-b-valid-emoji-flag-sequences" ;
+    cov:clauseTitle "Annex B: Valid Emoji Flag Sequences" ;
+    cov:isLeaf true ; cov:isNormative true ; cov:owningPhase "P2" .
+
+uts51:Clause-annex-c-valid-emoji-tag-sequences a cov:Clause ;
+    cov:clauseNumber "annex-c-valid-emoji-tag-sequences" ;
+    cov:clauseTitle "Annex C: Valid Emoji Tag Sequences" ;
+    cov:isLeaf true ; cov:isNormative true ; cov:numericLimit true ; cov:owningPhase "P2" .

@@ -1,0 +1,59 @@
+@prefix uts51: <https://hiltonroscoe.com/ns/gufo/uts51#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before any axiom. The same rows are in docs/clause-map.md.
+# T2, citation records in ontology/references.ttl, not imported here:
+#   UAX #15 cited undated latest https://www.unicode.org/reports/tr15/
+#     modeled UAX #15 revision 58, 2026-08-12, Unicode 18.0.0
+#     at https://hiltonroscoe.com/ns/gufo/uax15#
+#   UAX #29 cited undated latest https://www.unicode.org/reports/tr29/
+#     modeled UAX #29 revision 49, 2026-09-01, Unicode 18.0.0
+#     at https://hiltonroscoe.com/ns/gufo/uax29#
+#   UAX #31 cited undated latest https://www.unicode.org/reports/tr31/
+#     modeled UAX #31 revision 45, 2026-09-01, Unicode 18.0.0
+#     at https://hiltonroscoe.com/ns/gufo/uax31#
+#   UTS #18 cited undated latest https://www.unicode.org/reports/tr18/
+#     modeled Unicode Technical Standard #18, Unicode Regular Expressions,
+#     revision 25, 2025-01-16, at https://hiltonroscoe.com/ns/gufo/uax18#
+#   CLDR and UTS #35 cited https://cldr.unicode.org/ and undated
+#     https://www.unicode.org/reports/tr35/
+#     modeled CLDR version 49, Unicode Common Locale Data & Rules (CLDR),
+#     UTS #35, 2026-10-21, directory tr35-79,
+#     at https://hiltonroscoe.com/ns/gufo/uax35#
+#   None of those is an import, a subclass, or an alignment.
+# T4, individuals in foundational-abox.ttl, no ontology imported:
+#   The Unicode Standard, latest version.
+#   UAX #14, undated latest. gufo-uax14 has no ontology.
+#   UTR #36, undated latest. No ontology.
+#   UTR #23, undated latest. No ontology.
+#   emoji-data, emoji-charts, and EmojiSources.txt. No ontology.
+# T1 does not match. This spine does not import the grove, XDM,
+# the function library, or serialization.
+# T3 does not match.
+<https://hiltonroscoe.com/ns/gufo/uts51#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-Unicode Emoji spine"@en ;
+    rdfs:comment """
+        Phase 1 spine for Unicode Emoji, UTS #51, Version 18.0, revision 31,
+        2026-08-28. The pinned file is references/tr51-31.html.
+        gUFO and markup are imported. No other ontology is imported.
+        No domain class is declared. Domain classes are in ontology/sequences.ttl.
+        Citation records are in ontology/references.ttl, which imports
+        https://hiltonroscoe.com/ns/gufo/citation#. This spine does not.
+        Publication, formal language, constraint, violation, amends, and alignsWith
+        stay in https://hiltonroscoe.com/ns/gufo/markup#. This module does not
+        state an alignment.
+        uts51:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
+    """@en .
+
+uts51:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .

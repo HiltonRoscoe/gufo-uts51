@@ -1,0 +1,139 @@
+@prefix uts51: <https://hiltonroscoe.com/ns/gufo/uts51#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uts51#coverage> a owl:Ontology ;
+    dc:title "gUFO-Unicode Emoji clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+uts51:Coverage-1-4-1-emoji-characters a cov:ClauseCoverage ;
+    cov:clauseNumber "1-4-1-emoji-characters" ;
+    cov:status "encoded" ;
+    cov:addressedBy uts51:EmojiCharacter .
+
+uts51:Coverage-1-4-2-emoji-presentation a cov:ClauseCoverage ;
+    cov:clauseNumber "1-4-2-emoji-presentation" ;
+    cov:status "encoded" ;
+    cov:addressedBy uts51:DefaultEmojiPresentationCharacter .
+
+uts51:Coverage-1-4-3-emoji-and-text-presentation-sequences a cov:ClauseCoverage ;
+    cov:clauseNumber "1-4-3-emoji-and-text-presentation-sequences" ;
+    cov:status "encoded" ;
+    cov:addressedBy uts51:TextPresentationSequence .
+
+uts51:Coverage-1-4-4-emoji-modifiers a cov:ClauseCoverage ;
+    cov:clauseNumber "1-4-4-emoji-modifiers" ;
+    cov:status "encoded" ;
+    cov:addressedBy uts51:EmojiModifier .
+
+uts51:Coverage-1-4-5-emoji-sequences a cov:ClauseCoverage ;
+    cov:clauseNumber "1-4-5-emoji-sequences" ;
+    cov:status "encoded" ;
+    cov:addressedBy uts51:EmojiSequence .
+
+uts51:Coverage-1-4-6-emoji-sets a cov:ClauseCoverage ;
+    cov:clauseNumber "1-4-6-emoji-sets" ;
+    cov:status "encoded" ;
+    cov:addressedBy uts51:RgiEmoji .
+
+uts51:Coverage-1-4-7-notation a cov:ClauseCoverage ;
+    cov:clauseNumber "1-4-7-notation" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Formal names are Unicode Name property values of the Unicode Standard, and lowercase names are CLDR short names. Those strings are not copied into this ontology." .
+
+uts51:Coverage-1-4-8-property-stability a cov:ClauseCoverage ;
+    cov:clauseNumber "1-4-8-property-stability" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Stability is per version of the emoji data files, and the case-mapping counterexample reads the Unicode case tables. OWL 2 DL does not state those tables." .
+
+uts51:Coverage-1-4-9-ebnf-and-regex a cov:ClauseCoverage ;
+    cov:clauseNumber "1-4-9-ebnf-and-regex" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The scan expression matches a superset of emoji and still needs a validity test against the emoji data files. OWL 2 DL does not state that scan." .
+
+uts51:Coverage-1-5-conformance a cov:ClauseCoverage ;
+    cov:clauseNumber "1-5-conformance" ;
+    cov:status "encoded" ;
+    cov:addressedBy uts51:EmojiConstraint .
+
+uts51:Coverage-1-5-1-collation-conformance a cov:ClauseCoverage ;
+    cov:clauseNumber "1-5-1-collation-conformance" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Collation and short names are a version of CLDR, UTS #35. This ontology cites that standard and does not axiomatize its collation algorithm." .
+
+uts51:Coverage-1-5-2-versioning a cov:ClauseCoverage ;
+    cov:clauseNumber "1-5-2-versioning" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The emoji-version table is a historical list of dates and Unicode versions through Emoji 18.0, Unicode 18.0, 2026-09-15. It is not a constraint on a sequence." .
+
+uts51:Coverage-2-design-guidelines a cov:ClauseCoverage ;
+    cov:clauseNumber "2-design-guidelines" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Display, gender, hair, color, and direction guidance is about glyphs, fonts, and keyboards. The sequence grammar is encoded under section 1.4.5." .
+
+uts51:Coverage-2-11-order-of-emoji-zwj-sequences a cov:ClauseCoverage ;
+    cov:clauseNumber "2-11-order-of-emoji-zwj-sequences" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The six-step order is a recommendation for an individual person, over an open inventory of base characters and components whose membership is the emoji data files. OWL 2 DL has no position in that string." .
+
+uts51:Coverage-3-which-characters-are-emoji a cov:ClauseCoverage ;
+    cov:clauseNumber "3-which-characters-are-emoji" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Which characters are emoji is the Emoji property, encoded under section 1.4.1. The counts in this section are totals from the 18.0 data files and charts." .
+
+uts51:Coverage-4-presentation-style a cov:ClauseCoverage ;
+    cov:clauseNumber "4-presentation-style" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Selectors are encoded under section 1.4.3. Default style is the Emoji_Presentation property. The remaining text is interoperability guidance for vendors." .
+
+uts51:Coverage-4-2-emoji-locale-extension a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-emoji-locale-extension" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The locale extension is a CLDR mechanism. This ontology cites UTS #35 and does not axiomatize the extension." .
+
+uts51:Coverage-4-3-emoji-script-codes a cov:ClauseCoverage ;
+    cov:clauseNumber "4-3-emoji-script-codes" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Emoji script codes are CLDR. This ontology cites UTS #35 and does not axiomatize those codes." .
+
+uts51:Coverage-5-ordering-and-grouping a cov:ClauseCoverage ;
+    cov:clauseNumber "5-ordering-and-grouping" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Ordering and grouping of emoji for presentation follow CLDR collation and the charts. The sequence grammar is encoded under section 1.4.5." .
+
+uts51:Coverage-6-input a cov:ClauseCoverage ;
+    cov:clauseNumber "6-input" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Input mechanisms are keyboards and palettes. They are not the sequence grammar encoded under section 1.4.5." .
+
+uts51:Coverage-7-searching a cov:ClauseCoverage ;
+    cov:clauseNumber "7-searching" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Search annotations are CLDR strings, language by language. This ontology does not copy those annotation strings." .
+
+uts51:Coverage-8-longer-term-solutions a cov:ClauseCoverage ;
+    cov:clauseNumber "8-longer-term-solutions" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Embedded graphics and stickers are an implementation goal outside the encoded character sequences. The character and sequence classes stay in section 1.4." .
+
+uts51:Coverage-annex-a-emoji-properties-and-data-files a cov:ClauseCoverage ;
+    cov:clauseNumber "annex-a-emoji-properties-and-data-files" ;
+    cov:status "encoded" ;
+    cov:addressedBy uts51:EmojiProperty .
+
+uts51:Coverage-a-1-data-files a cov:ClauseCoverage ;
+    cov:clauseNumber "a-1-data-files" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The Unicode 18.0.0 inventories emoji-data.txt, emoji-variation-sequences.txt, emoji-sequences.txt, emoji-zwj-sequences.txt, and emoji-test.txt are the membership tables. OWL 2 DL does not state those code-point lists." .
+
+uts51:Coverage-annex-b-valid-emoji-flag-sequences a cov:ClauseCoverage ;
+    cov:clauseNumber "annex-b-valid-emoji-flag-sequences" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A well-formed flag sequence is encoded as EmojiFlagSequence under section 1.4.5. Which pairs are valid is the CLDR region-subtag list with idStatus regular, deprecated, or macroregion, and only UN and EU among macroregions. That list is not in this ontology." .
+
+uts51:Coverage-annex-c-valid-emoji-tag-sequences a cov:ClauseCoverage ;
+    cov:clauseNumber "annex-c-valid-emoji-tag-sequences" ;
+    cov:status "not-applicable" ;
+    rdfs:comment "The tag-sequence grammar is encoded under section 1.4.5. This leaf is the 32-code-point length limit on the whole sequence, including the base and U+E007F." .

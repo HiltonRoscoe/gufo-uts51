@@ -1,0 +1,57 @@
+@prefix uts51: <https://hiltonroscoe.com/ns/gufo/uts51#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uts51#sequences-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uts51#sequences> ;
+    dc:title "gUFO-Unicode Emoji sequence examples"@en ;
+    rdfs:comment "Examples for the sequence module. No code points are enumerated. One individual shows a component that is an emoji character, and one shows a component that is not."@en .
+
+uts51:emojiLanguage a uts51:EmojiLanguage ;
+    rdfs:label "Unicode Emoji language"@en ;
+    rdfs:comment "The rule-set defined by the host publication."@en .
+
+uts51:emojiStandard markup:defines uts51:emojiLanguage .
+
+uts51:sampleEmojiPresentationCharacter a uts51:DefaultEmojiPresentationCharacter ;
+    rdfs:label "sample default emoji presentation character"@en ;
+    rdfs:comment "One character with Emoji_Presentation. Not a code point from the data file."@en .
+
+uts51:sampleComponentEmoji a uts51:EmojiComponent , uts51:EmojiCharacter ;
+    rdfs:label "sample emoji component that is an emoji character"@en ;
+    rdfs:comment "ED-5 allows a component to be an emoji character."@en .
+
+uts51:sampleComponentNonEmoji a uts51:EmojiComponent ;
+    owl:differentFrom uts51:sampleComponentEmoji ;
+    rdfs:label "sample emoji component that is not an emoji character"@en ;
+    rdfs:comment "Tag characters and ZWJ are components and are not emoji characters. This individual stands for that case."@en ;
+    a [ a owl:Class ; owl:complementOf uts51:EmojiCharacter ] .
+
+uts51:sampleFuturePictograph a uts51:ExtendedPictographicCharacter ;
+    rdfs:label "sample extended pictographic that is not an emoji character"@en ;
+    rdfs:comment "ED-4 includes future and unassigned code points that are not emoji characters."@en ;
+    a [ a owl:Class ; owl:complementOf uts51:EmojiCharacter ] .
+
+uts51:sampleRgiFlag a uts51:RgiFlagSequence ;
+    rdfs:label "sample RGI flag sequence"@en ;
+    rdfs:comment "A valid flag sequence recommended for general interchange. The region pair is not enumerated."@en .
+
+uts51:sampleNonRgiFlag a uts51:NonRgiValidFlagSequence ;
+    rdfs:label "sample non-RGI valid flag sequence"@en ;
+    rdfs:comment "A valid flag sequence outside the RGI subset."@en .
+
+uts51:sampleTextSequence a uts51:TextPresentationSequence ;
+    rdfs:label "sample text presentation sequence"@en ;
+    rdfs:comment "An emoji character followed by U+FE0E. Not an emoji sequence."@en .
+
+uts51:sampleImplementation a uts51:EmojiImplementation ;
+    rdfs:label "sample emoji implementation"@en ;
+    rdfs:comment "An implementation that claims conformance."@en .
+
+uts51:sampleInvalidDisplay a uts51:EmojiViolation ;
+    markup:violates uts51:conformanceC3 ;
+    markup:violationSubject uts51:sampleImplementation ;
+    rdfs:label "sample invalid-sequence display"@en ;
+    rdfs:comment "A situation in which the sample implementation supports an invalid flag or tag sequence for display or input, other than a fallback depiction."@en .

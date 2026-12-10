@@ -1,0 +1,60 @@
+@prefix uts51: <https://hiltonroscoe.com/ns/gufo/uts51#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# T2 citation records. This module is not in the reasoned file list.
+# It imports the spine and the citation vocabulary. The spine does not import
+# this vocabulary. None of the target ontologies is imported. None of their
+# classes is subclassed. No alignment property is stated.
+# The constructs are not the same idea: normalization forms, grapheme clusters,
+# identifiers, regular-expression properties, and locale data are not emoji
+# sequences. Emoji sequence identity stays in this namespace.
+
+<https://hiltonroscoe.com/ns/gufo/uts51/references#> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uts51#> ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ;
+    dc:title "gUFO-Unicode Emoji citation records"@en ;
+    rdfs:comment "Cited editions that are not the modeled editions. Not part of the domain T-box."@en .
+
+uts51:citedUax15 a markup:ReferencedPublication ;
+    rdfs:label "UAX #15 as cited by UTS #51"@en ;
+    rdfs:comment "Annex C uses the 32-code-point Stream-Safe buffer as a length limit. That limit is not a normalization form. T2."@en ;
+    cit:citedEdition "UAX #15: Unicode Normalization Forms, undated latest, https://www.unicode.org/reports/tr15/" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/uax15#> .
+
+<https://hiltonroscoe.com/ns/gufo/uax15#> cit:modeledEdition "UAX #15 revision 58, 2026-08-12, Unicode 18.0.0" .
+
+uts51:citedUax29 a markup:ReferencedPublication ;
+    rdfs:label "UAX #29 as cited by UTS #51"@en ;
+    rdfs:comment "ED-17 notes that an emoji sequence is one grapheme cluster. That is a segmentation fact, not identity with a segmentation class. T2."@en ;
+    cit:citedEdition "UAX #29: Unicode Text Segmentation, undated latest, https://www.unicode.org/reports/tr29/" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/uax29#> .
+
+<https://hiltonroscoe.com/ns/gufo/uax29#> cit:modeledEdition "UAX #29 revision 49, 2026-09-01, Unicode 18.0.0" .
+
+uts51:citedUax31 a markup:ReferencedPublication ;
+    rdfs:label "UAX #31 as cited by UTS #51"@en ;
+    rdfs:comment "Section 4 points at the emoji profile of Pattern_Syntax. This ontology does not define identifiers. T2."@en ;
+    cit:citedEdition "UAX #31: Unicode Identifiers and Syntax, undated latest, https://www.unicode.org/reports/tr31/" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/uax31#> .
+
+<https://hiltonroscoe.com/ns/gufo/uax31#> cit:modeledEdition "UAX #31 revision 45, 2026-09-01, Unicode 18.0.0" .
+
+uts51:citedUts18 a markup:ReferencedPublication ;
+    rdfs:label "UTS #18 as cited by UTS #51"@en ;
+    rdfs:comment "Section 1.4.6 points at Unicode regular expressions for properties of strings. The ontology is https://hiltonroscoe.com/ns/gufo/uax18#. T2."@en ;
+    cit:citedEdition "UTS #18: Unicode Regular Expressions, undated latest, https://www.unicode.org/reports/tr18/" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/uax18#> .
+
+<https://hiltonroscoe.com/ns/gufo/uax18#> cit:modeledEdition "Unicode Technical Standard #18, Unicode Regular Expressions, revision 25, 2025-01-16" .
+
+uts51:citedUts35 a markup:ReferencedPublication ;
+    rdfs:label "CLDR and UTS #35 as cited by UTS #51"@en ;
+    rdfs:comment "Collation, short names, annotations, region subtags, the locale extension, and script codes are CLDR. T2."@en ;
+    cit:citedEdition "CLDR, https://cldr.unicode.org/, and UTS #35, undated latest, https://www.unicode.org/reports/tr35/" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/uax35#> .
+
+<https://hiltonroscoe.com/ns/gufo/uax35#> cit:modeledEdition "CLDR version 49, Unicode Common Locale Data & Rules (CLDR), UTS #35, 2026-10-21, directory tr35-79" .

@@ -1,0 +1,39 @@
+@prefix uts51: <https://hiltonroscoe.com/ns/gufo/uts51#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uts51#foundational-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uts51#> ;
+    dc:title "gUFO-Unicode Emoji spine examples"@en ;
+    rdfs:comment "The host publication and T4 citations. This module declares no domain class. T2 records are in ontology/references.ttl."@en .
+
+uts51:emojiStandard a markup:NormativePublication , markup:HostSpecification ;
+    rdfs:label "Unicode Emoji, Version 18.0"@en ;
+    rdfs:comment "Unicode Technical Standard #51, revision 31, dated 2026-08-28, editors Mark Davis and Ned Holbrook. The pinned file is references/tr51-31.html. The undated latest URL is not this pin. This individual is the host publication. It is not a new publication kind."@en .
+
+# T4. No owl:imports of an ontology for these works.
+uts51:unicodeStandard a markup:ReferencedPublication ;
+    rdfs:label "The Unicode Standard"@en ;
+    rdfs:comment "Cited edition: the latest version, https://www.unicode.org/versions/latest/. T4: gufo-unicode-core has no ontology. Character identity, the Name property, and case mapping are not declared in this namespace."@en .
+
+uts51:uax14 a markup:ReferencedPublication ;
+    rdfs:label "UAX #14"@en ;
+    rdfs:comment "Cited edition: UAX #14: Unicode Line Breaking Algorithm, undated latest, https://www.unicode.org/reports/tr14/. T4: gufo-uax14 has no ontology. Line breaking is not an emoji class."@en .
+
+uts51:utr36 a markup:ReferencedPublication ;
+    rdfs:label "UTR #36"@en ;
+    rdfs:comment "Cited edition: UTR #36: Unicode Security Considerations, undated latest, https://www.unicode.org/reports/tr36/. T4: no ontology."@en .
+
+uts51:utr23 a markup:ReferencedPublication ;
+    rdfs:label "UTR #23"@en ;
+    rdfs:comment "Cited edition: UTR #23: The Unicode Character Property Model, undated latest, https://www.unicode.org/reports/tr23/. T4: no ontology."@en .
+
+uts51:emojiData a markup:ReferencedPublication ;
+    rdfs:label "emoji data files for Unicode 18.0.0"@en ;
+    rdfs:comment "Cited edition: the 18.0 files named emoji-data.txt, emoji-variation-sequences.txt, emoji-sequences.txt, emoji-zwj-sequences.txt, and emoji-test.txt, plus EmojiSources.txt as the latest UCD file. T4: no ontology. The files are not pinned under references/."@en .
+
+uts51:emojiCharts a markup:ReferencedPublication ;
+    rdfs:label "emoji charts"@en ;
+    rdfs:comment "Cited edition: the 18.0 charts at https://www.unicode.org/emoji/charts-18.0/ and the latest charts. T4: illustrations, no ontology."@en .
