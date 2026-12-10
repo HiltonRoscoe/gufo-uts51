@@ -1,0 +1,25 @@
+@prefix uts51: <https://hiltonroscoe.com/ns/gufo/uts51#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uts51#references-cq> a owl:Ontology ;
+    dc:title "gUFO-Unicode Emoji citation questions"@en ;
+    rdfs:comment "Run with ontology/references.ttl only. The reasoned spine does not load this catalog. Each row pairs a cited edition with a different modeled edition."@en .
+
+<https://hiltonroscoe.com/ns/gufo/uts51#cq-cited-editions-differ> a cq:Question ;
+    cq:id "cited-editions-differ" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 5 ;
+    cq:sparql """
+        PREFIX cit: <https://hiltonroscoe.com/ns/gufo/citation#>
+        SELECT ?publication WHERE {
+            ?publication cit:citedEdition ?cited ;
+                         cit:modeledBy ?ontology .
+            ?ontology cit:modeledEdition ?modeled .
+            FILTER ( STR(?cited) != STR(?modeled) )
+        }
+        """ .

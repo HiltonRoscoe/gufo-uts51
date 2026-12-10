@@ -1,0 +1,382 @@
+@prefix uts51: <https://hiltonroscoe.com/ns/gufo/uts51#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before any axiom. Copied from the spine comment.
+# This module imports the spine only. The spine imports gUFO and markup.
+# T2 targets are not imported and not subclassed. No alignment property.
+# UAX #15, UAX #29, UAX #31, UTS #18, and UTS #35 are citation records
+# in ontology/references.ttl.
+# The Unicode Standard, UAX #14, UTR #36, UTR #23, and the emoji data files
+# are T4. No character class of those documents is declared here.
+# Emoji classes defined by this standard stay in this namespace.
+
+<https://hiltonroscoe.com/ns/gufo/uts51#sequences> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uts51#> ;
+    dc:title "gUFO-Unicode Emoji sequences"@en ;
+    rdfs:comment "Phase 2. Emoji characters, sequences, properties, qualifications, and the three conformance constraints. Code-point membership stays in the data files."@en .
+
+cov:clauseNumber a owl:AnnotationProperty .
+skos:definition a owl:AnnotationProperty .
+
+# ---------------------------------------------------------------------------
+# Sequences. ED-15, ED-16, ED-17. Exclusive alternatives.
+# ---------------------------------------------------------------------------
+
+uts51:EmojiSequence a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "emoji sequence"@en ;
+    skos:definition "A core sequence, a ZWJ sequence, or a tag sequence."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. ED-17. The three alternatives are exclusive. A note that each emoji sequence is one grapheme cluster cites UAX #29 and does not subclass a segmentation class."@en ;
+    cov:clauseNumber "1-4-5-emoji-sequences" ;
+    owl:disjointUnionOf ( uts51:EmojiCoreSequence uts51:EmojiZwjSequence uts51:EmojiTagSequence ) .
+
+uts51:EmojiCoreSequence a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual , uts51:EmojiSequence ;
+    rdfs:label "emoji core sequence"@en ;
+    skos:definition "An emoji character, an emoji presentation sequence, a keycap sequence, a modifier sequence, or a flag sequence."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. ED-15. The five alternatives are exclusive."@en ;
+    cov:clauseNumber "1-4-5-emoji-sequences" ;
+    owl:disjointUnionOf (
+        uts51:EmojiCharacter
+        uts51:EmojiPresentationSequence
+        uts51:EmojiKeycapSequence
+        uts51:EmojiModifierSequence
+        uts51:EmojiFlagSequence
+    ) .
+
+uts51:EmojiZwjSequence a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual , uts51:EmojiSequence ;
+    rdfs:label "emoji ZWJ sequence"@en ;
+    skos:definition "An emoji sequence with at least one U+200D between ZWJ elements."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. ED-16. A ZWJ element is a core sequence or a tag sequence. The recommended role order in section 2.11 is recorded, not a position axiom."@en ;
+    cov:clauseNumber "1-4-5-emoji-sequences" .
+
+uts51:EmojiTagSequence a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual , uts51:EmojiSequence ;
+    rdfs:label "emoji tag sequence"@en ;
+    skos:definition "A tag base, a non-empty run of tag characters from U+E0020 through U+E007E, and the required U+E007F."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. ED-14a. Tag characters alone are not a tag sequence. The 32-code-point limit is a numeric limit on Annex C, not a class axiom. The tag base is an emoji character, a modifier sequence, or an emoji presentation sequence."@en ;
+    cov:clauseNumber "1-4-5-emoji-sequences" .
+
+# ---------------------------------------------------------------------------
+# Characters. ED-3, ED-4, ED-5. Annex A.
+# ---------------------------------------------------------------------------
+
+uts51:EmojiCharacter a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual , uts51:EmojiCoreSequence ;
+    rdfs:subClassOf [
+        a owl:Class ;
+        owl:unionOf ( uts51:EmojiComponent uts51:ExtendedPictographicCharacter )
+    ] ;
+    rdfs:label "emoji character"@en ;
+    skos:definition "A character with the Emoji property."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. ED-3. An emoji character is a core sequence. Every emoji character is an emoji component or extended pictographic, because extended pictographic contains every emoji character except some emoji components."@en ;
+    cov:clauseNumber "1-4-1-emoji-characters" .
+
+uts51:ExtendedPictographicCharacter a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "extended pictographic character"@en ;
+    skos:definition "A character with the Extended_Pictographic property."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. ED-4. Not a subclass of emoji character: the property includes future and unassigned code points, and it omits some emoji components. Not disjoint from emoji character."@en ;
+    cov:clauseNumber "1-4-1-emoji-characters" .
+
+uts51:EmojiComponent a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "emoji component"@en ;
+    skos:definition "A character with the Emoji_Component property."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. ED-5. Not a subclass of emoji character, and not disjoint from it: some components are emoji characters, and tag characters and ZWJ are not."@en ;
+    cov:clauseNumber "1-4-1-emoji-characters" .
+
+uts51:DefaultEmojiPresentationCharacter a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual , uts51:EmojiCharacter ;
+    owl:disjointWith uts51:DefaultTextPresentationCharacter ;
+    rdfs:label "default emoji presentation character"@en ;
+    skos:definition "A character with the Emoji_Presentation property."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. ED-6. Annex A: Emoji_Presentation implies Emoji, so this class is a subclass of emoji character."@en ;
+    cov:clauseNumber "1-4-2-emoji-presentation" .
+
+uts51:DefaultTextPresentationCharacter a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith uts51:DefaultEmojiPresentationCharacter ;
+    rdfs:label "default text presentation character"@en ;
+    skos:definition "A character whose Emoji_Presentation property is No."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. ED-7. The complement includes characters that are not emoji, so this class is not a subclass of emoji character. It is disjoint from the default emoji presentation."@en ;
+    cov:clauseNumber "1-4-2-emoji-presentation" .
+
+uts51:EmojiModifier a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual , uts51:EmojiCharacter ;
+    rdfs:label "emoji modifier"@en ;
+    skos:definition "A character with the Emoji_Modifier property."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. ED-11. Annex A: Emoji_Modifier implies Emoji."@en ;
+    cov:clauseNumber "1-4-4-emoji-modifiers" .
+
+uts51:EmojiModifierBase a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual , uts51:EmojiCharacter ;
+    rdfs:label "emoji modifier base"@en ;
+    skos:definition "A character with the Emoji_Modifier_Base property."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. ED-12. Annex A: Emoji_Modifier_Base implies Emoji."@en ;
+    cov:clauseNumber "1-4-4-emoji-modifiers" .
+
+# ---------------------------------------------------------------------------
+# Multi-character core sequences and the text presentation sequence.
+# ---------------------------------------------------------------------------
+
+uts51:EmojiPresentationSequence a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual , uts51:EmojiCoreSequence ;
+    rdfs:label "emoji presentation sequence"@en ;
+    skos:definition "An emoji character followed by U+FE0F."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. ED-9a. A core sequence, and not an emoji character. Valid pairs are listed in emoji-variation-sequences.txt."@en ;
+    cov:clauseNumber "1-4-3-emoji-and-text-presentation-sequences" .
+
+uts51:TextPresentationSequence a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith uts51:EmojiSequence ;
+    rdfs:label "text presentation sequence"@en ;
+    skos:definition "An emoji character followed by U+FE0E."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. ED-8a. ED-15 and ED-17 do not include it, so it is not an emoji sequence. Valid pairs are listed in emoji-variation-sequences.txt."@en ;
+    cov:clauseNumber "1-4-3-emoji-and-text-presentation-sequences" .
+
+uts51:EmojiModifierSequence a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual , uts51:EmojiCoreSequence ;
+    rdfs:label "emoji modifier sequence"@en ;
+    skos:definition "An emoji modifier base followed by an emoji modifier."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. ED-13. A core sequence, and not an emoji character."@en ;
+    cov:clauseNumber "1-4-4-emoji-modifiers" .
+
+uts51:EmojiFlagSequence a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual , uts51:EmojiCoreSequence ;
+    rdfs:label "emoji flag sequence"@en ;
+    skos:definition "Two regional indicator characters."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. ED-14. A well-formed pair, not a singleton regional indicator, and not an emoji character. Which pairs are valid is the CLDR region-subtag list, recorded under Annex B."@en ;
+    cov:clauseNumber "1-4-5-emoji-sequences" .
+
+uts51:EmojiKeycapSequence a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual , uts51:EmojiCoreSequence ;
+    rdfs:label "emoji keycap sequence"@en ;
+    skos:definition "One of 0-9, #, or *, followed by U+FE0F and U+20E3."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. ED-14c. A core sequence, and not an emoji character."@en ;
+    cov:clauseNumber "1-4-5-emoji-sequences" .
+
+# ---------------------------------------------------------------------------
+# RGI and flag validity. ED-23, ED-27. Annex B.
+# ---------------------------------------------------------------------------
+
+uts51:RgiEmoji a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual , uts51:EmojiSequence ;
+    rdfs:label "RGI emoji"@en ;
+    skos:definition "An emoji character or emoji sequence in the set recommended for general interchange."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. ED-27. A subset of valid emoji, not the whole set. Membership is the data files."@en ;
+    cov:clauseNumber "1-4-6-emoji-sets" .
+
+uts51:RgiFlagSequence a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual , uts51:EmojiFlagSequence , uts51:RgiEmoji ;
+    owl:disjointWith uts51:NonRgiValidFlagSequence ;
+    rdfs:label "RGI emoji flag sequence"@en ;
+    skos:definition "A valid emoji flag sequence recommended for general interchange."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. ED-23. A subclass of flag sequence and of RGI emoji."@en ;
+    cov:clauseNumber "1-4-6-emoji-sets" .
+
+uts51:NonRgiValidFlagSequence a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual , uts51:EmojiFlagSequence ;
+    owl:disjointWith uts51:RgiFlagSequence ;
+    rdfs:label "non-RGI valid flag sequence"@en ;
+    skos:definition "A valid emoji flag sequence that is not recommended for general interchange."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Annex B allows valid flag sequences outside the RGI subset, including deprecated regions that should not be generated. Disjoint from the RGI flag sequence."@en ;
+    cov:clauseNumber "1-4-6-emoji-sets" .
+
+# ---------------------------------------------------------------------------
+# Qualification. ED-18, ED-18a, ED-19, ED-28.
+# The four property values are individuals. The component value is not the class.
+# ---------------------------------------------------------------------------
+
+uts51:FullyQualifiedEmoji a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual , uts51:EmojiSequence ;
+    owl:disjointWith uts51:EmojiComponent , uts51:MinimallyQualifiedEmoji , uts51:UnqualifiedEmoji ;
+    rdfs:label "fully-qualified emoji"@en ;
+    skos:definition "A qualified emoji character, or an emoji sequence in which each emoji character is qualified, excluding emoji components."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. ED-18 and the fully-qualified value of ED-28. Disjoint from emoji component, and from the other two qualifications."@en ;
+    cov:clauseNumber "1-4-5-emoji-sequences" .
+
+uts51:MinimallyQualifiedEmoji a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual , uts51:EmojiSequence ;
+    owl:disjointWith uts51:FullyQualifiedEmoji , uts51:UnqualifiedEmoji ;
+    rdfs:label "minimally-qualified emoji"@en ;
+    skos:definition "An emoji sequence whose first character is qualified and which is not fully qualified."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. ED-18a. Disjoint from fully-qualified and unqualified emoji."@en ;
+    cov:clauseNumber "1-4-5-emoji-sequences" .
+
+uts51:UnqualifiedEmoji a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual , uts51:EmojiSequence ;
+    owl:disjointWith uts51:FullyQualifiedEmoji , uts51:MinimallyQualifiedEmoji ;
+    rdfs:label "unqualified emoji"@en ;
+    skos:definition "An encoded emoji that is neither fully qualified nor minimally qualified."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. ED-19. The qualification is of an encoded emoji sequence, including a single emoji character. An emoji image is not this class."@en ;
+    cov:clauseNumber "1-4-5-emoji-sequences" .
+
+# ---------------------------------------------------------------------------
+# Closed enumerations.
+# ---------------------------------------------------------------------------
+
+uts51:EmojiProperty a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "emoji property"@en ;
+    skos:definition "One of the six binary emoji character properties."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Annex A names six properties and no seventh."@en ;
+    cov:clauseNumber "annex-a-emoji-properties-and-data-files" ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf (
+            uts51:propEmoji
+            uts51:propEmojiPresentation
+            uts51:propEmojiModifier
+            uts51:propEmojiModifierBase
+            uts51:propEmojiComponent
+            uts51:propExtendedPictographic
+        )
+    ] .
+
+[] a owl:AllDifferent ;
+    owl:members (
+        uts51:propEmoji
+        uts51:propEmojiPresentation
+        uts51:propEmojiModifier
+        uts51:propEmojiModifierBase
+        uts51:propEmojiComponent
+        uts51:propExtendedPictographic
+    ) .
+
+uts51:propEmoji a uts51:EmojiProperty , gufo:AbstractIndividual ;
+    rdfs:label "Emoji"@en ;
+    rdfs:comment "Yes for an emoji character."@en .
+
+uts51:propEmojiPresentation a uts51:EmojiProperty , gufo:AbstractIndividual ;
+    rdfs:label "Emoji_Presentation"@en ;
+    rdfs:comment "Yes for a default emoji presentation character. No when Emoji is No."@en .
+
+uts51:propEmojiModifier a uts51:EmojiProperty , gufo:AbstractIndividual ;
+    rdfs:label "Emoji_Modifier"@en ;
+    rdfs:comment "Yes for an emoji modifier. No when Emoji is No."@en .
+
+uts51:propEmojiModifierBase a uts51:EmojiProperty , gufo:AbstractIndividual ;
+    rdfs:label "Emoji_Modifier_Base"@en ;
+    rdfs:comment "Yes for an emoji modifier base. No when Emoji is No."@en .
+
+uts51:propEmojiComponent a uts51:EmojiProperty , gufo:AbstractIndividual ;
+    rdfs:label "Emoji_Component"@en ;
+    rdfs:comment "Yes for an emoji component. The property does not imply Emoji."@en .
+
+uts51:propExtendedPictographic a uts51:EmojiProperty , gufo:AbstractIndividual ;
+    rdfs:label "Extended_Pictographic"@en ;
+    rdfs:comment "Yes for an extended pictographic character. The property is not Emoji."@en .
+
+uts51:PresentationSelector a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "presentation selector"@en ;
+    skos:definition "U+FE0E or U+FE0F."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. ED-8 and ED-9. Two selectors and no third."@en ;
+    cov:clauseNumber "1-4-3-emoji-and-text-presentation-sequences" ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uts51:textPresentationSelector uts51:emojiPresentationSelector )
+    ] .
+
+[] a owl:AllDifferent ;
+    owl:members ( uts51:textPresentationSelector uts51:emojiPresentationSelector ) .
+
+uts51:textPresentationSelector a uts51:PresentationSelector , gufo:AbstractIndividual ;
+    rdfs:label "U+FE0E"@en ;
+    rdfs:comment "Text presentation selector. ED-8."@en .
+
+uts51:emojiPresentationSelector a uts51:PresentationSelector , gufo:AbstractIndividual ;
+    rdfs:label "U+FE0F"@en ;
+    rdfs:comment "Emoji presentation selector. ED-9."@en .
+
+uts51:RgiEmojiQualification a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "RGI emoji qualification"@en ;
+    skos:definition "One of the four RGI_Emoji_Qualification values."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. ED-28. Four values and no fifth. The component value is this individual, not the emoji-component class."@en ;
+    cov:clauseNumber "1-4-6-emoji-sets" ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf (
+            uts51:qualificationComponent
+            uts51:qualificationFullyQualified
+            uts51:qualificationMinimallyQualified
+            uts51:qualificationUnqualified
+        )
+    ] .
+
+[] a owl:AllDifferent ;
+    owl:members (
+        uts51:qualificationComponent
+        uts51:qualificationFullyQualified
+        uts51:qualificationMinimallyQualified
+        uts51:qualificationUnqualified
+    ) .
+
+uts51:qualificationComponent a uts51:RgiEmojiQualification , gufo:AbstractIndividual ;
+    rdfs:label "component"@en ;
+    rdfs:comment "The qualification value for an emoji component. Not the class of emoji components."@en .
+
+uts51:qualificationFullyQualified a uts51:RgiEmojiQualification , gufo:AbstractIndividual ;
+    rdfs:label "fully-qualified"@en ;
+    rdfs:comment "The qualification value for a fully-qualified emoji, excluding emoji components."@en .
+
+uts51:qualificationMinimallyQualified a uts51:RgiEmojiQualification , gufo:AbstractIndividual ;
+    rdfs:label "minimally-qualified"@en ;
+    rdfs:comment "The qualification value for a minimally-qualified emoji."@en .
+
+uts51:qualificationUnqualified a uts51:RgiEmojiQualification , gufo:AbstractIndividual ;
+    rdfs:label "unqualified"@en ;
+    rdfs:comment "The qualification value for an unqualified emoji."@en .
+
+# ---------------------------------------------------------------------------
+# Conformance. C1, C2, C3.
+# ---------------------------------------------------------------------------
+
+uts51:EmojiLanguage a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual , markup:FormalLanguage ;
+    rdfs:label "emoji language"@en ;
+    skos:definition "The rule-set of this standard: its sequence grammar and conformance constraints."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A subclass of the markup formal language. The host publication is an object and is not this language."@en ;
+    cov:clauseNumber "1-5-conformance" .
+
+uts51:EmojiConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual , markup:Constraint ;
+    rdfs:label "emoji constraint"@en ;
+    skos:definition "A conformance rule of this standard."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. C1, C2, and C3 are individuals of this class."@en ;
+    cov:clauseNumber "1-5-conformance" .
+
+uts51:conformanceC1 a uts51:EmojiConstraint , gufo:AbstractIndividual ;
+    rdfs:label "C1"@en ;
+    rdfs:comment "An implementation that claims conformance identifies the version of this specification."@en .
+
+uts51:conformanceC2 a uts51:EmojiConstraint , gufo:AbstractIndividual ;
+    rdfs:label "C2"@en ;
+    rdfs:comment "An implementation that claims conformance identifies which capabilities it supports for which emoji sets, including at least display of the basic emoji set."@en .
+
+uts51:conformanceC3 a uts51:EmojiConstraint , gufo:AbstractIndividual ;
+    rdfs:label "C3"@en ;
+    rdfs:comment "An implementation that claims conformance does not support an invalid flag sequence, or an invalid or ill-formed tag sequence, for display or input, except a fallback depiction of an invalid sequence."@en .
+
+uts51:EmojiViolation a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf gufo:Situation , markup:Violation ;
+    rdfs:label "emoji violation"@en ;
+    skos:definition "A situation in which an implementation fails an emoji constraint."@en ;
+    rdfs:comment "Particular: situation. Stereotype: gufo:SituationType. The subject is an endurant, the implementation."@en ;
+    cov:clauseNumber "1-5-conformance" .
+
+uts51:EmojiImplementation a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Object ;
+    rdfs:label "emoji implementation"@en ;
+    skos:definition "A system that claims display, editing, or input of emoji."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. no finer gUFO class applies: an implementation is not a functional complex, not a collection, and not a quantity."@en ;
+    cov:clauseNumber "1-5-conformance" .

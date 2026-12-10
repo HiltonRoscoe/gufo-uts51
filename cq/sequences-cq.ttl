@@ -1,0 +1,216 @@
+@prefix uts51: <https://hiltonroscoe.com/ns/gufo/uts51#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uts51#sequences-cq> a owl:Ontology ;
+    dc:title "gUFO-Unicode Emoji sequence questions"@en ;
+    rdfs:comment "Positive questions check the closed sets and the examples. Negative questions are inconsistency probes."@en .
+
+<https://hiltonroscoe.com/ns/gufo/uts51#cq-six-properties> a cq:Question ;
+    cq:id "six-emoji-properties" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 6 ;
+    cq:sparql """
+        PREFIX uts51: <https://hiltonroscoe.com/ns/gufo/uts51#>
+        SELECT ?property WHERE {
+            VALUES ?property {
+                uts51:propEmoji uts51:propEmojiPresentation uts51:propEmojiModifier
+                uts51:propEmojiModifierBase uts51:propEmojiComponent uts51:propExtendedPictographic
+            }
+            ?property a uts51:EmojiProperty .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uts51#cq-two-selectors> a cq:Question ;
+    cq:id "two-presentation-selectors" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 2 ;
+    cq:sparql """
+        PREFIX uts51: <https://hiltonroscoe.com/ns/gufo/uts51#>
+        SELECT ?selector WHERE {
+            VALUES ?selector { uts51:textPresentationSelector uts51:emojiPresentationSelector }
+            ?selector a uts51:PresentationSelector .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uts51#cq-four-qualifications> a cq:Question ;
+    cq:id "four-qualification-values" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 4 ;
+    cq:sparql """
+        PREFIX uts51: <https://hiltonroscoe.com/ns/gufo/uts51#>
+        SELECT ?value WHERE {
+            VALUES ?value {
+                uts51:qualificationComponent uts51:qualificationFullyQualified
+                uts51:qualificationMinimallyQualified uts51:qualificationUnqualified
+            }
+            ?value a uts51:RgiEmojiQualification .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uts51#cq-sample-character> a cq:Question ;
+    cq:id "sample-character-is-emoji-sequence" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uts51: <https://hiltonroscoe.com/ns/gufo/uts51#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK {
+            uts51:sampleEmojiPresentationCharacter a uts51:EmojiCharacter ,
+                uts51:EmojiSequence , gufo:AbstractIndividual .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uts51#cq-sample-flags> a cq:Question ;
+    cq:id "sample-flags" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uts51: <https://hiltonroscoe.com/ns/gufo/uts51#>
+        ASK {
+            uts51:sampleRgiFlag a uts51:EmojiFlagSequence , uts51:RgiEmoji .
+            uts51:sampleNonRgiFlag a uts51:EmojiFlagSequence .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uts51#cq-component-overlap> a cq:Question ;
+    cq:id "component-may-be-emoji" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uts51: <https://hiltonroscoe.com/ns/gufo/uts51#>
+        ASK {
+            uts51:sampleComponentEmoji a uts51:EmojiComponent , uts51:EmojiCharacter .
+            uts51:sampleComponentNonEmoji a uts51:EmojiComponent .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uts51#cq-conformance> a cq:Question ;
+    cq:id "three-conformance-constraints" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uts51: <https://hiltonroscoe.com/ns/gufo/uts51#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK {
+            uts51:conformanceC1 a uts51:EmojiConstraint .
+            uts51:conformanceC2 a uts51:EmojiConstraint .
+            uts51:conformanceC3 a uts51:EmojiConstraint .
+            uts51:emojiStandard markup:defines uts51:emojiLanguage .
+            uts51:emojiLanguage a markup:FormalLanguage .
+            uts51:sampleInvalidDisplay markup:violates uts51:conformanceC3 .
+            uts51:sampleInvalidDisplay markup:violationSubject uts51:sampleImplementation .
+            uts51:sampleImplementation a gufo:Object .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/uts51#cq-fifth-property> a cq:Question ;
+    cq:id "fifth-emoji-property" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """@prefix uts51: <https://hiltonroscoe.com/ns/gufo/uts51#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+uts51:notAProperty a uts51:EmojiProperty ;
+    owl:differentFrom uts51:propEmoji , uts51:propEmojiPresentation , uts51:propEmojiModifier ,
+        uts51:propEmojiModifierBase , uts51:propEmojiComponent , uts51:propExtendedPictographic .
+""" .
+
+<https://hiltonroscoe.com/ns/gufo/uts51#cq-third-selector> a cq:Question ;
+    cq:id "third-presentation-selector" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """@prefix uts51: <https://hiltonroscoe.com/ns/gufo/uts51#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+uts51:notASelector a uts51:PresentationSelector ;
+    owl:differentFrom uts51:textPresentationSelector , uts51:emojiPresentationSelector .
+""" .
+
+<https://hiltonroscoe.com/ns/gufo/uts51#cq-fifth-qualification> a cq:Question ;
+    cq:id "fifth-qualification-value" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """@prefix uts51: <https://hiltonroscoe.com/ns/gufo/uts51#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+uts51:notAQualification a uts51:RgiEmojiQualification ;
+    owl:differentFrom uts51:qualificationComponent , uts51:qualificationFullyQualified ,
+        uts51:qualificationMinimallyQualified , uts51:qualificationUnqualified .
+""" .
+
+<https://hiltonroscoe.com/ns/gufo/uts51#cq-both-presentations> a cq:Question ;
+    cq:id "both-default-presentations" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """@prefix uts51: <https://hiltonroscoe.com/ns/gufo/uts51#> .
+uts51:bothStyles a uts51:DefaultEmojiPresentationCharacter , uts51:DefaultTextPresentationCharacter .
+""" .
+
+<https://hiltonroscoe.com/ns/gufo/uts51#cq-both-flags> a cq:Question ;
+    cq:id "rgi-and-non-rgi-flag" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """@prefix uts51: <https://hiltonroscoe.com/ns/gufo/uts51#> .
+uts51:bothFlags a uts51:RgiFlagSequence , uts51:NonRgiValidFlagSequence .
+""" .
+
+<https://hiltonroscoe.com/ns/gufo/uts51#cq-flag-character> a cq:Question ;
+    cq:id "flag-sequence-is-a-character" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """@prefix uts51: <https://hiltonroscoe.com/ns/gufo/uts51#> .
+uts51:flagChar a uts51:EmojiFlagSequence , uts51:EmojiCharacter .
+""" .
+
+<https://hiltonroscoe.com/ns/gufo/uts51#cq-core-and-zwj> a cq:Question ;
+    cq:id "core-and-zwj-sequence" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """@prefix uts51: <https://hiltonroscoe.com/ns/gufo/uts51#> .
+uts51:bothSeq a uts51:EmojiCoreSequence , uts51:EmojiZwjSequence .
+""" .
+
+<https://hiltonroscoe.com/ns/gufo/uts51#cq-qualified-component> a cq:Question ;
+    cq:id "fully-qualified-and-component" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """@prefix uts51: <https://hiltonroscoe.com/ns/gufo/uts51#> .
+uts51:bothQual a uts51:FullyQualifiedEmoji , uts51:EmojiComponent .
+""" .
+
+<https://hiltonroscoe.com/ns/gufo/uts51#cq-text-is-emoji-sequence> a cq:Question ;
+    cq:id "text-presentation-sequence-is-emoji-sequence" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """@prefix uts51: <https://hiltonroscoe.com/ns/gufo/uts51#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+uts51:TextPresentationSequence rdfs:subClassOf uts51:EmojiSequence .
+""" .
+
+<https://hiltonroscoe.com/ns/gufo/uts51#cq-every-component-is-emoji> a cq:Question ;
+    cq:id "every-component-is-an-emoji-character" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """@prefix uts51: <https://hiltonroscoe.com/ns/gufo/uts51#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+uts51:EmojiComponent rdfs:subClassOf uts51:EmojiCharacter .
+""" .
+
+<https://hiltonroscoe.com/ns/gufo/uts51#cq-pictograph-is-emoji> a cq:Question ;
+    cq:id "every-extended-pictographic-is-an-emoji-character" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """@prefix uts51: <https://hiltonroscoe.com/ns/gufo/uts51#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+uts51:ExtendedPictographicCharacter rdfs:subClassOf uts51:EmojiCharacter .
+""" .

@@ -1,0 +1,7 @@
+{
+  "title": "Unicode Emoji",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "sequences": "sequences.ttl"
+  }
+}
